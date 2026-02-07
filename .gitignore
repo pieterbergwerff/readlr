@@ -140,4 +140,6 @@ vite.config.ts.timestamp-*
 
 # API local data
 apps/api/data/
+
 .turbo
+storybook-static/
