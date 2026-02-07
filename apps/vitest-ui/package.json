@@ -1,0 +1,13 @@
+{
+    "name": "@readlr/vitest-ui",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vitest --ui --root ../../"
+    },
+    "devDependencies": {
+        "vitest": "^3",
+        "@vitest/ui": "^3"
+    }
+}

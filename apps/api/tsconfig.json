@@ -1,0 +1,9 @@
+{
+  "extends": "@readlr/config/typescript/node.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "."
+  },
+  "include": ["src", "knexfile.ts", "seeds"],
+  "exclude": ["node_modules", "dist"]
+}

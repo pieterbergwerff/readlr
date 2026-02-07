@@ -1,0 +1,32 @@
+{
+    "name": "@readlr/api",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "tsx watch src/index.ts",
+        "build": "tsc",
+        "start": "node dist/index.js",
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit",
+        "migrate": "knex migrate:latest --knexfile knexfile.ts",
+        "migrate:make": "knex migrate:make --knexfile knexfile.ts",
+        "seed": "knex seed:run --knexfile knexfile.ts"
+    },
+    "dependencies": {
+        "fastify": "^5",
+        "knex": "^3",
+        "better-sqlite3": "^11",
+        "@readlr/common-utils": "*",
+        "@readlr/validators": "*",
+        "bcryptjs": "^2"
+    },
+    "devDependencies": {
+        "@readlr/config": "*",
+        "typescript": "^5.7",
+        "tsx": "^4",
+        "@types/better-sqlite3": "^7",
+        "@types/bcryptjs": "^2",
+        "eslint": "^9"
+    }
+}

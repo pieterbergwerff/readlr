@@ -1,0 +1,27 @@
+{
+    "name": "readlr",
+    "private": true,
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "scripts": {
+        "dev": "turbo dev",
+        "build": "turbo build",
+        "lint": "turbo lint",
+        "test": "vitest run --passWithNoTests",
+        "test:ui": "vitest --ui",
+        "typecheck": "turbo typecheck"
+    },
+    "devDependencies": {
+        "turbo": "^2",
+        "vitest": "^3",
+        "@vitest/ui": "^3",
+        "typescript": "^5.7",
+        "eslint": "^9"
+    },
+    "engines": {
+        "node": ">=24"
+    },
+    "packageManager": "npm@11.6.2"
+}

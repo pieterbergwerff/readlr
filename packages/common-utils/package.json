@@ -1,0 +1,18 @@
+{
+    "name": "@readlr/common-utils",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./cn": "./src/cn/index.ts"
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit"
+    },
+    "devDependencies": {
+        "@readlr/config": "*",
+        "typescript": "^5.7",
+        "eslint": "^9"
+    }
+}

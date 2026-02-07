@@ -1,0 +1,5 @@
+{
+  "extends": "@readlr/config/typescript/nextjs.json",
+  "include": ["stories", ".storybook"],
+  "exclude": ["node_modules"]
+}

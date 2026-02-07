@@ -1,0 +1,34 @@
+{
+    "name": "@readlr/app",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "next dev --turbopack",
+        "build": "next build",
+        "start": "next start",
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@readlr/common-utils": "*",
+        "@readlr/components": "*",
+        "@readlr/fonts": "^0.0.0",
+        "@readlr/validators": "*",
+        "jose": "^6",
+        "next": "^15",
+        "react": "^19",
+        "react-dom": "^19",
+        "server-only": "^0.0.1",
+        "zod": "^3"
+    },
+    "devDependencies": {
+        "@readlr/config": "*",
+        "@tailwindcss/postcss": "^4",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "eslint": "^9",
+        "tailwindcss": "^4",
+        "typescript": "^5.7"
+    }
+}

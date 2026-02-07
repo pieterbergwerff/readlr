@@ -1,0 +1,43 @@
+{
+    "name": "@readlr/components",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./Button": "./src/atoms/Button/index.tsx",
+        "./IconButton": "./src/atoms/IconButton/index.tsx",
+        "./Badge": "./src/atoms/Badge/index.tsx",
+        "./Avatar": "./src/atoms/Avatar/index.tsx",
+        "./Chip": "./src/atoms/Chip/index.tsx",
+        "./SearchBar": "./src/molecules/SearchBar/index.tsx",
+        "./Pill": "./src/molecules/Pill/index.tsx",
+        "./SourceItem": "./src/molecules/SourceItem/index.tsx",
+        "./FetchStatus": "./src/molecules/FetchStatus/index.tsx",
+        "./EntryItem": "./src/molecules/EntryItem/index.tsx",
+        "./EntryCard": "./src/organisms/EntryCard/index.tsx"
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@readlr/common-utils": "*"
+    },
+    "devDependencies": {
+        "@readlr/config": "*",
+        "@testing-library/jest-dom": "^6.9.1",
+        "@testing-library/react": "^16.3.2",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "@vitejs/plugin-react": "^5.1.3",
+        "eslint": "^9",
+        "jsdom": "^28.0.0",
+        "react": "^19",
+        "react-dom": "^19",
+        "typescript": "^5.7"
+    },
+    "peerDependencies": {
+        "react": "^19",
+        "react-dom": "^19"
+    }
+}

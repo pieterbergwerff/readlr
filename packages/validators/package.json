@@ -1,0 +1,22 @@
+{
+    "name": "@readlr/validators",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./userSchema": "./src/userSchema/index.ts",
+        "./loginCredentialsSchema": "./src/loginCredentialsSchema/index.ts"
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "zod": "^3"
+    },
+    "devDependencies": {
+        "@readlr/config": "*",
+        "typescript": "^5.7",
+        "eslint": "^9"
+    }
+}
