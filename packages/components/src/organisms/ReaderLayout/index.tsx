@@ -6,43 +6,32 @@ import { useState, useCallback, type ReactNode } from "react";
 // import utils
 import cn from "@readlr/common-utils/cn";
 
+// import types
+import type { Source } from "@readlr/validators/shared/sourceSchema";
+import type { Entry as EntryBase } from "@readlr/validators/shared/entrySchema";
+import type { ReaderLayoutOwnProps } from "@readlr/validators/components/organisms/ReaderLayoutProps";
+
 // import components
-import Avatar from "../../atoms/Avatar/index.js";
-import Badge from "../../atoms/Badge/index.js";
-import Box from "../../atoms/Box/index.js";
-import Chip from "../../atoms/Chip/index.js";
-import Icon from "../../atoms/Icon/index.js";
-import IconButton from "../../atoms/IconButton/index.js";
-import EntryCard from "../../organisms/EntryCard/index.js";
-import EntryItem from "../../molecules/EntryItem/index.js";
-import FetchStatus from "../../molecules/FetchStatus/index.js";
-import Pill from "../../molecules/Pill/index.js";
-import SearchBar from "../../molecules/SearchBar/index.js";
-import SourceItem from "../../molecules/SourceItem/index.js";
+import Avatar from "../../atoms/Avatar";
+import Badge from "../../atoms/Badge";
+import Box from "../../atoms/Box";
+import Chip from "../../atoms/Chip";
+import Icon from "../../atoms/Icon";
+import IconButton from "../../atoms/IconButton";
+import EntryCard from "../../organisms/EntryCard";
+import EntryItem from "../../molecules/EntryItem";
+import FetchStatus from "../../molecules/FetchStatus";
+import Pill from "../../molecules/Pill";
+import SearchBar from "../../molecules/SearchBar";
+import SourceItem from "../../molecules/SourceItem";
 
 /* ─── Types ─── */
 
-interface Source {
-  label: string;
-  count: number;
-}
-
-interface Entry {
-  id: string;
-  feed: string;
-  time: string;
-  title: string;
-  excerpt: string;
-  read: boolean;
-  source: string;
-  type: string;
-  published: string;
+interface Entry extends EntryBase {
   content: ReactNode;
 }
 
-export interface ReaderLayoutProps {
-  userName: string;
-  sources: Source[];
+export interface ReaderLayoutProps extends ReaderLayoutOwnProps {
   entries: Entry[];
   onLogout: () => void;
 }
@@ -109,10 +98,10 @@ const ReaderLayout = ({ userName, sources, entries, onLogout }: ReaderLayoutProp
       <Box className="flex-1 min-h-0 flex overflow-hidden">
         {/* Sidebar */}
         <aside
-          className="hidden lg:flex flex-col shrink-0 w-[var(--sidebar-w)] border-r border-stroke-soft bg-panel"
+          className="hidden lg:flex flex-col shrink-0 w-(--sidebar-w) border-r border-stroke-soft bg-panel"
           aria-label="Sources"
         >
-          <Box className="shrink-0 h-[var(--colhead-h)] p-3.5 border-b border-stroke-soft bg-panel-2 flex items-center gap-3 min-w-0 overflow-hidden">
+          <Box className="shrink-0 h-(--colhead-h) p-3.5 border-b border-stroke-soft bg-panel-2 flex items-center gap-3 min-w-0 overflow-hidden">
             <Box className="flex gap-3 items-center min-w-0">
               <Avatar />
               <Box className="min-w-0 grid gap-0.5">
@@ -146,10 +135,10 @@ const ReaderLayout = ({ userName, sources, entries, onLogout }: ReaderLayoutProp
 
         {/* ── Entry List ── */}
         <section
-          className="flex-1 min-h-0 md:flex-none md:w-[var(--list-w)] md:border-r md:border-stroke-soft bg-panel flex flex-col overflow-hidden"
+          className="flex-1 min-h-0 md:flex-none md:w-(--list-w) md:border-r md:border-stroke-soft bg-panel flex flex-col overflow-hidden"
           aria-label="Entries"
         >
-          <Box className="shrink-0 h-[var(--colhead-h)] p-3.5 border-b border-stroke-soft bg-panel-2 flex items-center justify-between gap-3 min-w-0 overflow-hidden">
+          <Box className="shrink-0 h-(--colhead-h) p-3.5 border-b border-stroke-soft bg-panel-2 flex items-center justify-between gap-3 min-w-0 overflow-hidden">
             <Box className="inline-flex gap-2.5 items-center flex-wrap">
               <Pill
                 icon={<Icon type="clock" />}
@@ -194,7 +183,7 @@ const ReaderLayout = ({ userName, sources, entries, onLogout }: ReaderLayoutProp
         >
           {currentEntry && (
             <>
-              <Box className="shrink-0 h-[var(--colhead-h)] p-3.5 border-b border-stroke-soft bg-panel-2 flex items-center justify-between gap-3 min-w-0 overflow-hidden">
+              <Box className="shrink-0 h-(--colhead-h) p-3.5 border-b border-stroke-soft bg-panel-2 flex items-center justify-between gap-3 min-w-0 overflow-hidden">
                 <Box className="grid gap-2.5 min-w-0">
                   <h1 className="m-0 text-[22px] font-black tracking-[-0.2px] overflow-hidden text-ellipsis whitespace-nowrap max-w-[52vw]">
                     {currentEntry.title}
@@ -209,7 +198,7 @@ const ReaderLayout = ({ userName, sources, entries, onLogout }: ReaderLayoutProp
                 </Box>
               </Box>
 
-              <Box className="flex-1 min-h-0 overflow-y-auto p-[18px] custom-scrollbar flex">
+              <Box className="flex-1 min-h-0 overflow-y-auto p-4.5 custom-scrollbar flex">
                 <EntryCard
                   source={currentEntry.source}
                   type={currentEntry.type}

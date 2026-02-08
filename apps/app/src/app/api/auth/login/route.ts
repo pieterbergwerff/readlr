@@ -2,8 +2,8 @@
 import { NextResponse } from "next/server";
 
 // import validators
-import loginCredentialsSchema from "@readlr/validators/loginCredentialsSchema";
-import type { User } from "@readlr/validators/userSchema";
+import loginCredentialsSchema from "@readlr/validators/dto/loginCredentialsSchema";
+import type { User } from "@readlr/validators/dto/userSchema";
 
 // import local
 import { createSession } from "@/lib/auth/session";

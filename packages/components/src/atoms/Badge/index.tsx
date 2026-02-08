@@ -1,13 +1,15 @@
+// import components
+import Box from "../Box";
+
 // import utils
 import cn from "@readlr/common-utils/cn";
 
-interface BadgeProps {
-  count: number;
-  className?: string;
-}
+// import types
+import type { BadgeProps } from "@readlr/validators/components/atoms/BadgeProps";
 
 const Badge = ({ count, className }: BadgeProps) => (
-  <span
+  <Box
+    component="span"
     className={cn(
       "tabular-nums text-xs text-muted",
       "py-[3px] px-2.5 rounded-full",
@@ -17,7 +19,7 @@ const Badge = ({ count, className }: BadgeProps) => (
     )}
   >
     {count}
-  </span>
+  </Box>
 );
 
 export default Badge;

@@ -11,8 +11,11 @@ import Form from "../../atoms/Form/index.js";
 import Input from "../../atoms/Input/index.js";
 import Label from "../../atoms/Label/index.js";
 
+// import types
+import type { LoginCredentials } from "@readlr/validators/dto/loginCredentialsSchema";
+
 export interface LoginFormProps {
-  onSubmit: (credentials: { userName: string; password: string }) => Promise<void>;
+  onSubmit: (credentials: LoginCredentials) => Promise<void>;
 }
 
 const LoginForm = ({ onSubmit }: LoginFormProps) => {

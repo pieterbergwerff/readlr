@@ -4,7 +4,8 @@ import type { ReactNode, SVGAttributes } from "react";
 // import utils
 import cn from "@readlr/common-utils/cn";
 
-export type IconType = "compact" | "moon" | "clock" | "sort" | "share" | "logout" | "search";
+// import types
+import type { IconType, IconOwnProps } from "@readlr/validators/components/atoms/IconProps";
 
 const icons: Record<IconType, ReactNode> = {
   compact: (
@@ -47,10 +48,7 @@ const icons: Record<IconType, ReactNode> = {
   ),
 };
 
-interface IconProps extends SVGAttributes<SVGSVGElement> {
-  type: IconType;
-  className?: string;
-}
+interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, "type">, IconOwnProps {}
 
 const Icon = ({ type, className, ...props }: IconProps) => (
   <svg viewBox="0 0 24 24" fill="none" className={cn("w-4 h-4", className)} {...props}>

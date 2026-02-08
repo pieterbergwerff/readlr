@@ -4,8 +4,24 @@
     "private": true,
     "type": "module",
     "exports": {
-        "./userSchema": "./src/userSchema/index.ts",
-        "./loginCredentialsSchema": "./src/loginCredentialsSchema/index.ts"
+        "./shared/classNameSchema": "./src/shared/classNameSchema/index.ts",
+        "./shared/sourceSchema": "./src/shared/sourceSchema/index.ts",
+        "./shared/entrySchema": "./src/shared/entrySchema/index.ts",
+        "./dto/userSchema": "./src/dto/userSchema/index.ts",
+        "./dto/loginCredentialsSchema": "./src/dto/loginCredentialsSchema/index.ts",
+        "./components/atoms/AvatarProps": "./src/components/atoms/AvatarProps/index.ts",
+        "./components/atoms/BadgeProps": "./src/components/atoms/BadgeProps/index.ts",
+        "./components/atoms/ButtonProps": "./src/components/atoms/ButtonProps/index.ts",
+        "./components/atoms/ChipProps": "./src/components/atoms/ChipProps/index.ts",
+        "./components/atoms/IconProps": "./src/components/atoms/IconProps/index.ts",
+        "./components/atoms/IconButtonProps": "./src/components/atoms/IconButtonProps/index.ts",
+        "./components/molecules/EntryItemProps": "./src/components/molecules/EntryItemProps/index.ts",
+        "./components/molecules/FetchStatusProps": "./src/components/molecules/FetchStatusProps/index.ts",
+        "./components/molecules/PillProps": "./src/components/molecules/PillProps/index.ts",
+        "./components/molecules/SearchBarProps": "./src/components/molecules/SearchBarProps/index.ts",
+        "./components/molecules/SourceItemProps": "./src/components/molecules/SourceItemProps/index.ts",
+        "./components/organisms/EntryCardProps": "./src/components/organisms/EntryCardProps/index.ts",
+        "./components/organisms/ReaderLayoutProps": "./src/components/organisms/ReaderLayoutProps/index.ts"
     },
     "scripts": {
         "lint": "eslint .",

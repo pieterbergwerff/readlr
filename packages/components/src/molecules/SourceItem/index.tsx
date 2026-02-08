@@ -4,10 +4,11 @@ import type { ReactNode } from "react";
 // import utils
 import cn from "@readlr/common-utils/cn";
 
-interface SourceItemProps {
+// import types
+import type { SourceItemOwnProps } from "@readlr/validators/components/molecules/SourceItemProps";
+
+interface SourceItemProps extends SourceItemOwnProps {
   children: ReactNode;
-  count: number;
-  selected?: boolean;
   onClick?: () => void;
 }
 

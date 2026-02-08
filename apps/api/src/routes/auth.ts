@@ -3,8 +3,8 @@ import type { FastifyInstance } from "fastify";
 import bcrypt from "bcryptjs";
 
 // import validators
-import loginCredentialsSchema from "@readlr/validators/loginCredentialsSchema";
-import type { User } from "@readlr/validators/userSchema";
+import loginCredentialsSchema from "@readlr/validators/dto/loginCredentialsSchema";
+import type { User } from "@readlr/validators/dto/userSchema";
 
 // import local
 import { db } from "../db/connection.js";

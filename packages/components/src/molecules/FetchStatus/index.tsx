@@ -1,9 +1,8 @@
 // import components
-import Box from "../../atoms/Box/index.js";
+import Box from "../../atoms/Box";
 
-interface FetchStatusProps {
-  lastSync: string;
-}
+// import types
+import type { FetchStatusProps } from "@readlr/validators/components/molecules/FetchStatusProps";
 
 const FetchStatus = ({ lastSync }: FetchStatusProps) => (
   <Box

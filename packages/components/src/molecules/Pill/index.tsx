@@ -4,12 +4,13 @@ import type { ReactNode } from "react";
 // import utils
 import cn from "@readlr/common-utils/cn";
 
-interface PillProps {
+// import types
+import type { PillOwnProps } from "@readlr/validators/components/molecules/PillProps";
+
+interface PillProps extends PillOwnProps {
   icon?: ReactNode;
   children: ReactNode;
   onClick?: () => void;
-  active?: boolean;
-  className?: string;
 }
 
 const Pill = ({ icon, children, onClick, active, className }: PillProps) => (

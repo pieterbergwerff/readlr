@@ -7,7 +7,7 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "secondary"],
+      options: ["primary", "secondary", "ghost"],
     },
   },
 };
@@ -21,4 +21,8 @@ export const Primary: Story = {
 
 export const Secondary: Story = {
   args: { children: "Secondary Button", variant: "secondary" },
+};
+
+export const Ghost: Story = {
+  args: { children: "Ghost Button", variant: "ghost" },
 };

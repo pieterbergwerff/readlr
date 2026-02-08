@@ -1,17 +1,23 @@
 // import libs
 import type { ReactNode } from "react";
 
+// import components
+import Box from "../Box";
+
 // import utils
 import cn from "@readlr/common-utils/cn";
 
-interface ChipProps {
+// import types
+import type { ChipOwnProps } from "@readlr/validators/components/atoms/ChipProps";
+
+interface ChipProps extends ChipOwnProps {
   icon?: ReactNode;
   children: ReactNode;
-  className?: string;
 }
 
 const Chip = ({ icon, children, className }: ChipProps) => (
-  <span
+  <Box
+    component="span"
     className={cn(
       "inline-flex items-center gap-2",
       "py-2 px-3 rounded-full",
@@ -21,12 +27,12 @@ const Chip = ({ icon, children, className }: ChipProps) => (
     )}
   >
     {icon && (
-      <span className="w-4 h-4 inline-block text-muted" aria-hidden="true">
+      <Box component="span" className="w-4 h-4 inline-block text-muted" aria-hidden="true">
         {icon}
-      </span>
+      </Box>
     )}
     {children}
-  </span>
+  </Box>
 );
 
 export default Chip;

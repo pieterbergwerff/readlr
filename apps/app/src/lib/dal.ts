@@ -5,7 +5,7 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 
 // import validators
-import type { User } from "@readlr/validators/userSchema";
+import type { User } from "@readlr/validators/dto/userSchema";
 
 // import local
 import { getSession, type SessionPayload } from "@/lib/auth/session";

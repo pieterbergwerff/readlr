@@ -2,16 +2,12 @@
 import cn from "@readlr/common-utils/cn";
 
 // import components
-import Box from "../../atoms/Box/index.js";
+import Box from "../../atoms/Box";
 
-interface EntryItemProps {
-  feed: string;
-  time: string;
-  title: string;
-  excerpt: string;
-  read?: boolean;
-  selected?: boolean;
-  compact?: boolean;
+// import types
+import type { EntryItemProps as EntryItemBaseProps } from "@readlr/validators/components/molecules/EntryItemProps";
+
+interface EntryItemProps extends EntryItemBaseProps {
   onClick?: () => void;
 }
 

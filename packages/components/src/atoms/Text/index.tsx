@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "react";
 
 // import components
-import Box from "../Box/index.js";
+import Box from "../Box";
 
 export type TextProps = HTMLAttributes<HTMLParagraphElement>;
 
