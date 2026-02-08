@@ -1,5 +1,6 @@
 import "server-only";
 
+// import libs
 import { SignJWT, jwtVerify, type JWTPayload } from "jose";
 import { cookies } from "next/headers";
 
@@ -11,23 +12,22 @@ export interface SessionPayload extends JWTPayload {
 
 const COOKIE_NAME = "session";
 
-function getSecretKey(): Uint8Array {
+const getSecretKey = (): Uint8Array => {
   const secret = process.env["AUTH_SECRET"];
   if (!secret) {
     throw new Error("AUTH_SECRET environment variable is not set");
   }
   return new TextEncoder().encode(secret);
-}
+};
 
-export async function encrypt(payload: SessionPayload): Promise<string> {
-  return new SignJWT(payload)
+export const encrypt = async (payload: SessionPayload): Promise<string> =>
+  new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
     .sign(getSecretKey());
-}
 
-export async function decrypt(token: string): Promise<SessionPayload | null> {
+export const decrypt = async (token: string): Promise<SessionPayload | null> => {
   try {
     const { payload } = await jwtVerify(token, getSecretKey(), {
       algorithms: ["HS256"],
@@ -36,9 +36,9 @@ export async function decrypt(token: string): Promise<SessionPayload | null> {
   } catch {
     return null;
   }
-}
+};
 
-export async function createSession(userId: string, userName: string): Promise<void> {
+export const createSession = async (userId: string, userName: string): Promise<void> => {
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
   const token = await encrypt({ userId, userName, expiresAt });
 
@@ -50,18 +50,18 @@ export async function createSession(userId: string, userName: string): Promise<v
     expires: new Date(expiresAt),
     path: "/",
   });
-}
+};
 
-export async function deleteSession(): Promise<void> {
+export const deleteSession = async (): Promise<void> => {
   const cookieStore = await cookies();
   cookieStore.delete(COOKIE_NAME);
-}
+};
 
-export async function getSession(): Promise<SessionPayload | null> {
+export const getSession = async (): Promise<SessionPayload | null> => {
   const cookieStore = await cookies();
   const token = cookieStore.get(COOKIE_NAME)?.value;
   if (!token) {
     return null;
   }
   return decrypt(token);
-}
+};

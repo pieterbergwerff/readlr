@@ -1,4 +1,8 @@
+// import libs
 import type { ReactNode } from "react";
+
+// import components
+import Box from "../../atoms/Box/index.js";
 
 interface EntryCardProps {
   source: string;
@@ -8,7 +12,7 @@ interface EntryCardProps {
   children: ReactNode;
 }
 
-export default function EntryCard({ source, type, published, title, children }: EntryCardProps) {
+const EntryCard = ({ source, type, published, title, children }: EntryCardProps) => {
   const fields = [
     { label: "Source", value: source },
     { label: "Type", value: type },
@@ -18,20 +22,22 @@ export default function EntryCard({ source, type, published, title, children }: 
 
   return (
     <article className="flex-1 min-h-0 max-w-[980px] rounded-[22px] border border-stroke-soft bg-surface-18 p-[18px] overflow-hidden grid grid-rows-[auto_1fr] gap-3.5">
-      <div className="grid gap-2.5 pb-3 border-b border-stroke-soft">
+      <Box className="grid gap-2.5 pb-3 border-b border-stroke-soft">
         {fields.map((field) => (
-          <div
+          <Box
             key={field.label}
             className="grid grid-cols-[110px_1fr] gap-2.5 items-baseline text-[13px]"
           >
-            <div className="text-muted text-right select-none font-extrabold">{field.label}</div>
-            <div className="text-fg-86 break-words font-[750]">{field.value}</div>
-          </div>
+            <Box className="text-muted text-right select-none font-extrabold">{field.label}</Box>
+            <Box className="text-fg-86 break-words font-[750]">{field.value}</Box>
+          </Box>
         ))}
-      </div>
-      <div className="min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain text-fg-86 text-sm leading-[1.65] pr-2 custom-scrollbar">
+      </Box>
+      <Box className="min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain text-fg-86 text-sm leading-[1.65] pr-2 custom-scrollbar">
         {children}
-      </div>
+      </Box>
     </article>
   );
-}
+};
+
+export default EntryCard;

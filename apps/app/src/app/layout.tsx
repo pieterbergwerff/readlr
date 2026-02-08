@@ -1,4 +1,7 @@
+// import libs
 import type { Metadata } from "next";
+
+// import styles
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -6,10 +9,10 @@ export const metadata: Metadata = {
   description: "Readlr app",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
-}
+const RootLayout = ({ children }: { children: React.ReactNode }) => (
+  <html lang="en">
+    <body>{children}</body>
+  </html>
+);
+
+export default RootLayout;

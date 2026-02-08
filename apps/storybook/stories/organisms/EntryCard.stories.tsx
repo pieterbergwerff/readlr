@@ -1,14 +1,19 @@
+// import libs
 import type { Meta, StoryObj } from "@storybook/react";
+
+// import components
+import Box from "@readlr/components/Box";
 import EntryCard from "@readlr/components/EntryCard";
+import Text from "@readlr/components/Text";
 
 const meta: Meta<typeof EntryCard> = {
   title: "Organisms/EntryCard",
   component: EntryCard,
   decorators: [
     (Story) => (
-      <div style={{ height: 400, display: "flex" }}>
+      <Box style={{ height: 400, display: "flex" }}>
         <Story />
-      </div>
+      </Box>
     ),
   ],
 };
@@ -24,9 +29,9 @@ export const Default: Story = {
     title: "Design review \u2014 feedback & next steps",
     children: (
       <>
-        <p>This pane is scrollable. The content here demonstrates the reader view.</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer at lectus vel nunc aliquet egestas.</p>
-        <p>More content to demonstrate scrolling behavior within the card.</p>
+        <Text>This pane is scrollable. The content here demonstrates the reader view.</Text>
+        <Text>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer at lectus vel nunc aliquet egestas.</Text>
+        <Text>More content to demonstrate scrolling behavior within the card.</Text>
       </>
     ),
   },
@@ -38,6 +43,6 @@ export const ShortContent: Story = {
     type: "JSON",
     published: "Yesterday \u2022 16:02",
     title: "Your invoice is ready",
-    children: <p>Short entry.</p>,
+    children: <Text>Short entry.</Text>,
   },
 };

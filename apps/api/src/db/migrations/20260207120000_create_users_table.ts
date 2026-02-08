@@ -1,6 +1,7 @@
+// import libs
 import type { Knex } from "knex";
 
-export async function up(knex: Knex): Promise<void> {
+export const up = async (knex: Knex): Promise<void> => {
   await knex.schema.createTable("users", (table) => {
     table.text("id").primary();
     table.text("userName").unique().notNullable();
@@ -8,8 +9,8 @@ export async function up(knex: Knex): Promise<void> {
     table.text("createdAt").notNullable();
     table.text("updatedAt").notNullable();
   });
-}
+};
 
-export async function down(knex: Knex): Promise<void> {
+export const down = async (knex: Knex): Promise<void> => {
   await knex.schema.dropTableIfExists("users");
-}
+};

@@ -1,13 +1,14 @@
+// import libs
 import { NextResponse } from "next/server";
+
+// import validators
 import loginCredentialsSchema from "@readlr/validators/loginCredentialsSchema";
+import type { User } from "@readlr/validators/userSchema";
+
+// import local
 import { createSession } from "@/lib/auth/session";
 
-interface ValidateResponse {
-  id: string;
-  userName: string;
-}
-
-export async function POST(request: Request) {
+export const POST = async (request: Request) => {
   const body: unknown = await request.json();
 
   const parseResult = loginCredentialsSchema.safeParse(body);
@@ -34,8 +35,8 @@ export async function POST(request: Request) {
     );
   }
 
-  const user = (await response.json()) as ValidateResponse;
+  const user = (await response.json()) as User;
   await createSession(user.id, user.userName);
 
   return NextResponse.json({ success: true });
-}
+};

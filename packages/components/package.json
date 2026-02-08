@@ -8,13 +8,22 @@
         "./IconButton": "./src/atoms/IconButton/index.tsx",
         "./Badge": "./src/atoms/Badge/index.tsx",
         "./Avatar": "./src/atoms/Avatar/index.tsx",
+        "./Box": "./src/atoms/Box/index.tsx",
         "./Chip": "./src/atoms/Chip/index.tsx",
+        "./Icon": "./src/atoms/Icon/index.tsx",
+        "./ErrorMessage": "./src/atoms/ErrorMessage/index.tsx",
+        "./Form": "./src/atoms/Form/index.tsx",
+        "./Label": "./src/atoms/Label/index.tsx",
+        "./Input": "./src/atoms/Input/index.tsx",
+        "./Text": "./src/atoms/Text/index.tsx",
         "./SearchBar": "./src/molecules/SearchBar/index.tsx",
         "./Pill": "./src/molecules/Pill/index.tsx",
         "./SourceItem": "./src/molecules/SourceItem/index.tsx",
         "./FetchStatus": "./src/molecules/FetchStatus/index.tsx",
         "./EntryItem": "./src/molecules/EntryItem/index.tsx",
-        "./EntryCard": "./src/organisms/EntryCard/index.tsx"
+        "./EntryCard": "./src/organisms/EntryCard/index.tsx",
+        "./LoginForm": "./src/organisms/LoginForm/index.tsx",
+        "./ReaderLayout": "./src/organisms/ReaderLayout/index.tsx"
     },
     "scripts": {
         "lint": "eslint .",

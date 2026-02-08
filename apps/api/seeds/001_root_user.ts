@@ -1,8 +1,9 @@
+// import libs
 import type { Knex } from "knex";
 import bcrypt from "bcryptjs";
 import { randomUUID } from "node:crypto";
 
-export async function seed(knex: Knex): Promise<void> {
+export const seed = async (knex: Knex): Promise<void> => {
   const userName = process.env["ROOT_USERNAME"] ?? "root";
   const password = process.env["ROOT_PASSWORD"] ?? "12345";
 
@@ -18,7 +19,9 @@ export async function seed(knex: Knex): Promise<void> {
     id: randomUUID(),
     userName,
     passwordHash,
+    userStatus: "enabled",
+    userEmail: "",
     createdAt: now,
     updatedAt: now,
   });
-}
+};

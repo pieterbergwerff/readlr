@@ -1,13 +1,14 @@
 import "server-only";
 
+// import libs
 import { cache } from "react";
 import { redirect } from "next/navigation";
-import { getSession, type SessionPayload } from "@/lib/auth/session";
 
-export interface UserDTO {
-  userId: string;
-  userName: string;
-}
+// import validators
+import type { User } from "@readlr/validators/userSchema";
+
+// import local
+import { getSession, type SessionPayload } from "@/lib/auth/session";
 
 export const verifySession = cache(async (): Promise<SessionPayload> => {
   const session = await getSession();
@@ -17,10 +18,10 @@ export const verifySession = cache(async (): Promise<SessionPayload> => {
   return session;
 });
 
-export async function getCurrentUser(): Promise<UserDTO> {
+export const getCurrentUser = async (): Promise<Pick<User, "id" | "userName">> => {
   const session = await verifySession();
   return {
-    userId: session.userId,
+    id: session.userId,
     userName: session.userName,
   };
-}
+};

@@ -1,9 +1,10 @@
+// import libs
 import { NextResponse, type NextRequest } from "next/server";
 
 const protectedRoutes = ["/dashboard"];
 const authRoutes = ["/login"];
 
-export function middleware(request: NextRequest) {
+const middleware = (request: NextRequest) => {
   const { pathname } = request.nextUrl;
   const sessionCookie = request.cookies.get("session");
 
@@ -23,7 +24,9 @@ export function middleware(request: NextRequest) {
   }
 
   return NextResponse.next();
-}
+};
+
+export default middleware;
 
 export const config = {
   matcher: [

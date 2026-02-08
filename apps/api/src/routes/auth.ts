@@ -1,17 +1,17 @@
+// import libs
 import type { FastifyInstance } from "fastify";
 import bcrypt from "bcryptjs";
+
+// import validators
 import loginCredentialsSchema from "@readlr/validators/loginCredentialsSchema";
+import type { User } from "@readlr/validators/userSchema";
+
+// import local
 import { db } from "../db/connection.js";
 
-interface UserRow {
-  id: string;
-  userName: string;
-  passwordHash: string;
-  createdAt: string;
-  updatedAt: string;
-}
+type UserRow = User & { passwordHash: string };
 
-export async function authRoutes(app: FastifyInstance) {
+export const authRoutes = async (app: FastifyInstance) => {
   app.post("/auth/validate", async (request, reply) => {
     const parseResult = loginCredentialsSchema.safeParse(request.body);
     if (!parseResult.success) {
@@ -30,6 +30,14 @@ export async function authRoutes(app: FastifyInstance) {
       return reply.status(401).send({ error: "Invalid credentials" });
     }
 
-    return reply.send({ id: user.id, userName: user.userName });
+    const userDto: User = {
+      id: user.id,
+      userName: user.userName,
+      userStatus: user.userStatus,
+      userEmail: user.userEmail,
+      createdAt: user.createdAt,
+      updatedAt: user.updatedAt,
+    };
+    return reply.send(userDto);
   });
-}
+};

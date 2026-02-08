@@ -1,4 +1,8 @@
+// import libs
 import type { Meta, StoryObj } from "@storybook/react";
+
+// import components
+import Box from "@readlr/components/Box";
 import FetchStatus from "@readlr/components/FetchStatus";
 
 const meta: Meta<typeof FetchStatus> = {
@@ -6,9 +10,9 @@ const meta: Meta<typeof FetchStatus> = {
   component: FetchStatus,
   decorators: [
     (Story) => (
-      <div style={{ position: "relative", height: 60, width: 280 }}>
+      <Box style={{ position: "relative", height: 60, width: 280 }}>
         <Story />
-      </div>
+      </Box>
     ),
   ],
 };
